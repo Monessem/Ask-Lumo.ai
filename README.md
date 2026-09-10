@@ -29,7 +29,7 @@ A polished, production-grade Firefox extension that lets you invoke **Lumo AI** 
 
 ## Features
 
-- **Six action categories** with 50+ prebuilt actions:
+- **Thirteen action categories** with 50+ prebuilt actions:
   - 💭 Common Questions — TL;DR, ELI5, fact-check, debate, opinion
   - 🌍 Translate — 12 languages + custom language
   - 📄 Grammar Helper — correct, lengthen, shorten, formalize, rewrite, fix spelling
@@ -37,6 +37,7 @@ A polished, production-grade Firefox extension that lets you invoke **Lumo AI** 
   - 🖥 Code Helper — debug, improve, optimize, explain, convert, comment, security-check
   - 🥘 Chef Helper — recipes, substitutes, nutrition, food safety, vegetarian alternatives
   - 🔬 Research Helper — find sources, analyze data, deep dive, opposing views, evidence
+  - + More.....
 - **Smart context detection** — automatically prioritizes the most relevant category based on what you selected (code, recipe, article, paragraph).
 - **Floating selection button** — appears next to selected text; click it to open the action menu.
 - **Right-click context menu** — full hierarchy: `Ask Lumo AI → Category → Action`.
