@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
   "description": "__MSG_extDescription__",
-  "version": "5.8.1",
+  "version": "5.9.9",
   "author": "Ask Lumo AI Contributors",
   "homepage_url": "https://github.com/Monessem/Ask-Lumo-AI",
   "default_locale": "en",
@@ -27,7 +27,9 @@
     "default_popup": "src/popup/popup.html"
   },
   "background": {
-    "scripts": ["src/background/service-worker.js"],
+    "scripts": [
+      "src/background/service-worker.js"
+    ],
     "type": "module"
   },
   "options_ui": {
@@ -42,14 +44,17 @@
     "clipboardWrite",
     "notifications",
     "tabs",
-    "downloads"
+    "downloads",
+    "declarativeNetRequest"
   ],
   "host_permissions": [
     "https://lumo.proton.me/*"
   ],
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
       "js": [
         "src/content/content-script.js"
       ],
@@ -58,26 +63,28 @@
       "match_about_blank": false
     },
     {
-      "matches": ["https://lumo.proton.me/*"],
-      "js": ["src/content/lumo-injector.js"],
+      "matches": [
+        "https://lumo.proton.me/*"
+      ],
+      "js": [
+        "src/content/lumo-injector.js"
+      ],
       "run_at": "document_idle",
-      "all_frames": false
+      "all_frames": true,
+      "match_about_blank": false
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
         "src/content/content-main.js",
-        "src/content/floating-button.js",
         "src/content/action-menu.js",
-        "src/content/sidebar.js",
         "src/content/content.css",
         "src/background/messaging.js",
         "src/services/lumo/lumo-client.js",
         "src/services/settings.js",
         "src/services/storage.js",
         "src/services/history.js",
-        "src/services/error-handler.js",
         "src/services/custom-prompts.js",
         "src/services/recent-actions.js",
         "src/services/user-prompts.js",
@@ -86,16 +93,36 @@
         "src/support/support.js",
         "src/prompts/prompt-builder.js",
         "src/prompts/actions.js",
-        "src/utils/sanitize.js",
         "src/utils/detect.js",
         "src/utils/i18n.js",
         "src/utils/theme.js",
         "src/utils/helpers.js",
-        "icons/icon-48.png"
+        "icons/icon-48.png",
+        "assets/kofi-logo.png"
       ],
-      "matches": ["<all_urls>"]
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
+  "sidebar_action": {
+    "default_title": "Ask Lumo AI",
+    "default_panel": "src/sidebar/sidebar.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "frame_headers_ruleset",
+        "enabled": true,
+        "path": "rules/remove-frame-headers.json"
+      }
+    ]
+  },
   "commands": {
     "open-lumo-assistant": {
       "suggested_key": {
@@ -110,17 +137,26 @@
         "mac": "Command+Shift+Y"
       },
       "description": "__MSG_commandOpenPopup__"
+    },
+    "_execute_sidebar_action": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+L",
+        "mac": "Command+Alt+L"
+      },
+      "description": "Toggle Lumo sidebar"
     }
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'self' https://lumo.proton.me"
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'self' https://lumo.proton.me; frame-src https://lumo.proton.me"
   },
   "browser_specific_settings": {
     "gecko": {
       "id": "ask-lumo-ai@ask-lumo-ai.github.io",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }
